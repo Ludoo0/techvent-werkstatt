@@ -1,0 +1,13 @@
+# Your Techvent settings – the door checker reads this file.
+
+[profile]
+# Your default level: "cookie" (🍪 guided), "tree" (🎄 hints) or "reindeer" (🦌 requirements only)
+default_level = "cookie"
+# Your paths – just a note for yourself, the checker accepts every option.
+shell = "bash"          # bash | powershell
+ai_backend = "gemini"   # gemini | ollama
+hardware = "wokwi"      # esp32 | raspberry-pi | wokwi
+
+# Override the level for single doors, e.g. when you feel brave:
+[levels]
+# 1 = "reindeer"

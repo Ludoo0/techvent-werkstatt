@@ -1,0 +1,44 @@
+name: Door check
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: door-check
+  cancel-in-progress: true
+
+jobs:
+  check:
+    # Don't run in the template repository itself, only in your copy of it.
+    if: ${{ !github.event.repository.is_template }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Check all doors
+        run: |
+          python techvent.py status | tee -a "$GITHUB_STEP_SUMMARY"
+          python techvent.py readme
+
+      - name: Commit updated progress
+        run: |
+          if git diff --quiet README.md; then
+            echo "Progress unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git commit -m "chore: update advent progress [skip ci]"
+          git push

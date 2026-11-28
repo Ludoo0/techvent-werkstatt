@@ -1,0 +1,501 @@
+id,name,country,age,wish,category,nice_score
+1,Yuki,DE,12,kitten,animals,71
+2,Ben,DE,13,headphones,tech,29
+3,Omar,DE,11,bicycle,outdoor,22
+4,Mateo,FR,14,bicycle,outdoor,17
+5,Mateo,DE,8,art supplies,creative,62
+6,Elias,IN,4,guitar,music,81
+7,Leon,JP,13,art supplies,creative,65
+8,Nora,ES,14,board game,toys,47
+9,Ava,FR,11,Raspberry Pi,tech,47
+10,Mateo,ES,14,sled,outdoor,15
+11,Sofia,IT,13,puppy,animals,83
+12,Paul,FR,8,LEGO Technic set,toys,63
+13,Leon,FR,13,bicycle,outdoor,93
+14,Aarav,IN,13,board game,toys,35
+15,Lea,DE,9,puppy,animals,90
+16,Omar,GB,13,chemistry kit,science,17
+17,Hannah,AT,9,chemistry kit,science,26
+18,Lina,ES,4,ESP32 starter kit,tech,21
+19,Omar,IT,4,book about space,books,23
+20,Paul,NO,8,chemistry kit,science,38
+21,Freya,NL,9,headphones,tech,30
+22,Aarav,DE,4,board game,toys,2
+23,Sofia,DE,10,drone,tech,1
+24,Liam,ES,12,board game,toys,78
+25,Zoe,IN,4,skateboard,outdoor,60
+26,Kenji,PL,13,video game,tech,35
+27,Kenji,DE,4,skateboard,outdoor,47
+28,Ben,GB,8,comic books,books,77
+29,Mila,DE,12,Raspberry Pi,tech,51
+30,Lars,AT,9,puppy,animals,76
+31,Ben,GB,4,video game,tech,100
+32,Finn,IT,8,board game,toys,27
+33,Sofia,ES,12,sled,outdoor,44
+34,Chloe,GB,10,LEGO Technic set,toys,68
+35,Ida,JP,11,guitar,music,99
+36,Omar,DE,11,video game,tech,22
+37,Lars,US,4,video game,tech,18
+38,Jonas,SE,4,video game,tech,19
+39,Chloe,NL,5,art supplies,creative,67
+40,Sofia,IN,4,Raspberry Pi,tech,16
+41,Ava,IN,7,skateboard,outdoor,28
+42,Ava,PL,8,world peace,other,20
+43,Ava,IT,11,video game,tech,56
+44,Hannah,CH,10,puppy,animals,2
+45,Freya,IN,8,art supplies,creative,13
+46,Sofia,US,6,headphones,tech,52
+47,Yuki,ES,10,chemistry kit,science,23
+48,Ole,CH,8,chemistry kit,science,14
+49,Mateo,US,11,football,outdoor,12
+50,Emma,CH,4,LEGO Technic set,toys,59
+51,Finn,SE,13,headphones,tech,98
+52,Ida,US,13,football,outdoor,71
+53,Ole,CH,5,comic books,books,51
+54,Lars,SE,13,football,outdoor,79
+55,Mia,GB,5,Raspberry Pi,tech,58
+56,Ida,CH,14,LEGO Technic set,toys,83
+57,Nora,NL,8,video game,tech,70
+58,Lina,NO,11,bicycle,outdoor,10
+59,Luca,AT,12,board game,toys,59
+60,Ava,IN,4,video game,tech,5
+61,Freya,IT,14,sled,outdoor,68
+62,Noah,JP,13,football,outdoor,13
+63,Lina,ES,12,world peace,other,46
+64,Liam,JP,7,headphones,tech,94
+65,Ida,NL,10,headphones,tech,54
+66,Mateo,US,7,board game,toys,8
+67,Liam,CH,8,world peace,other,84
+68,Ben,ES,14,comic books,books,11
+69,Sofia,JP,14,sled,outdoor,22
+70,Elias,DE,4,Raspberry Pi,tech,4
+71,Elias,DE,10,LEGO Technic set,toys,41
+72,Leon,AT,5,board game,toys,13
+73,Amira,DE,10,chemistry kit,science,16
+74,Amira,DE,4,LEGO Technic set,toys,18
+75,Lina,DE,5,skateboard,outdoor,33
+76,Chloe,NL,8,comic books,books,57
+77,Mila,NO,9,telescope,science,24
+78,Hannah,DE,14,board game,toys,45
+79,Jonas,DE,11,comic books,books,39
+80,Kenji,NL,8,video game,tech,85
+81,Paul,NO,10,drone,tech,45
+82,Ava,NO,5,ESP32 starter kit,tech,97
+83,Aarav,NO,4,headphones,tech,26
+84,Ben,DE,4,sled,outdoor,15
+85,Mia,SE,14,skateboard,outdoor,10
+86,Mia,FR,9,kitten,animals,14
+87,Aarav,IT,12,ESP32 starter kit,tech,78
+88,Mateo,NL,5,puppy,animals,86
+89,Ben,NL,10,Raspberry Pi,tech,34
+90,Chloe,DE,13,Raspberry Pi,tech,8
+91,Amira,GB,10,skateboard,outdoor,43
+92,Ben,DE,7,ESP32 starter kit,tech,25
+93,Lars,DE,13,comic books,books,10
+94,Lina,DE,11,Raspberry Pi,tech,90
+95,Freya,NO,14,sled,outdoor,75
+96,Amira,JP,12,art supplies,creative,0
+97,Ava,ES,13,kitten,animals,52
+98,Hannah,CH,7,video game,tech,24
+99,Chloe,GB,6,kitten,animals,32
+100,Luca,DE,7,Raspberry Pi,tech,73
+101,Kenji,DE,10,board game,toys,100
+102,Zoe,CH,10,kitten,animals,69
+103,Ole,CH,5,video game,tech,13
+104,Omar,DE,5,football,outdoor,2
+105,Luca,ES,10,bicycle,outdoor,33
+106,Sofia,IN,7,video game,tech,2
+107,Ava,US,4,board game,toys,27
+108,Noah,NO,14,comic books,books,98
+109,Kenji,AT,13,comic books,books,52
+110,Ava,IN,7,headphones,tech,41
+111,Kenji,SE,7,skateboard,outdoor,61
+112,Sofia,US,14,headphones,tech,14
+113,Yuki,PL,4,puppy,animals,93
+114,Aarav,JP,8,skateboard,outdoor,34
+115,Mateo,US,11,drone,tech,68
+116,Ole,SE,5,LEGO Technic set,toys,9
+117,Leon,PL,11,board game,toys,73
+118,Ben,DE,9,football,outdoor,85
+119,Luca,NO,12,football,outdoor,30
+120,Lea,FR,12,LEGO Technic set,toys,15
+121,Elias,DE,7,world peace,other,50
+122,Yuki,ES,11,headphones,tech,61
+123,Luca,DE,7,art supplies,creative,65
+124,Elias,ES,9,video game,tech,59
+125,Mila,CH,4,football,outdoor,98
+126,Ole,JP,13,world peace,other,19
+127,Mila,SE,12,video game,tech,32
+128,Ole,DE,8,LEGO Technic set,toys,43
+129,Elias,NL,7,kitten,animals,2
+130,Ole,JP,14,board game,toys,8
+131,Kenji,US,7,headphones,tech,97
+132,Noah,GB,7,football,outdoor,8
+133,Leon,PL,12,comic books,books,82
+134,Aarav,IN,8,bicycle,outdoor,98
+135,Finn,DE,7,comic books,books,53
+136,Jonas,US,11,kitten,animals,44
+137,Zoe,JP,6,ESP32 starter kit,tech,93
+138,Ava,FR,5,sled,outdoor,67
+139,Jonas,FR,12,video game,tech,24
+140,Paul,PL,5,book about space,books,54
+141,Ole,SE,4,sled,outdoor,8
+142,Ida,NL,5,chemistry kit,science,56
+143,Ava,DE,4,LEGO Technic set,toys,22
+144,Nora,CH,4,puppy,animals,94
+145,Jonas,GB,9,bicycle,outdoor,80
+146,Leon,NL,14,guitar,music,85
+147,Mia,GB,11,LEGO Technic set,toys,26
+148,Hannah,PL,12,book about space,books,92
+149,Luca,CH,9,puppy,animals,54
+150,Mila,NL,4,puppy,animals,12
+151,Paul,AT,12,puppy,animals,39
+152,Hannah,GB,4,headphones,tech,12
+153,Ava,ES,10,book about space,books,21
+154,Omar,DE,4,book about space,books,1
+155,Mia,AT,4,video game,tech,78
+156,Aarav,NO,10,video game,tech,77
+157,Lina,DE,9,LEGO Technic set,toys,60
+158,Amira,US,8,video game,tech,9
+159,Amira,NO,11,bicycle,outdoor,96
+160,Jonas,DE,7,comic books,books,39
+161,Mateo,IT,14,headphones,tech,85
+162,Jonas,DE,4,puppy,animals,62
+163,Ida,ES,12,guitar,music,50
+164,Luca,IN,7,skateboard,outdoor,91
+165,Freya,DE,14,video game,tech,46
+166,Yuki,US,14,drone,tech,90
+167,Nora,IT,11,LEGO Technic set,toys,67
+168,Jonas,DE,14,video game,tech,70
+169,Yuki,DE,10,football,outdoor,39
+170,Amira,PL,6,video game,tech,54
+171,Finn,AT,6,comic books,books,59
+172,Liam,IT,11,Raspberry Pi,tech,25
+173,Mila,GB,10,comic books,books,38
+174,Paul,ES,4,bicycle,outdoor,76
+175,Liam,DE,12,guitar,music,5
+176,Lars,CH,11,video game,tech,60
+177,Jonas,DE,7,book about space,books,81
+178,Leon,AT,10,board game,toys,55
+179,Ben,SE,14,LEGO Technic set,toys,43
+180,Lina,IN,5,art supplies,creative,90
+181,Noah,NL,10,headphones,tech,74
+182,Aarav,IT,11,bicycle,outdoor,95
+183,Finn,NO,5,drone,tech,27
+184,Zoe,ES,10,video game,tech,3
+185,Ida,PL,10,LEGO Technic set,toys,10
+186,Luca,US,8,board game,toys,87
+187,Elias,JP,10,headphones,tech,54
+188,Ole,DE,13,comic books,books,54
+189,Ava,US,4,headphones,tech,30
+190,Ole,PL,6,football,outdoor,87
+191,Mila,PL,8,kitten,animals,4
+192,Freya,DE,4,art supplies,creative,14
+193,Omar,DE,13,bicycle,outdoor,12
+194,Liam,ES,11,board game,toys,42
+195,Ava,FR,12,ESP32 starter kit,tech,94
+196,Sofia,PL,14,LEGO Technic set,toys,32
+197,Hannah,FR,7,art supplies,creative,9
+198,Noah,DE,10,comic books,books,93
+199,Elias,CH,13,comic books,books,91
+200,Luca,US,11,LEGO Technic set,toys,90
+201,Lea,US,10,guitar,music,39
+202,Ida,AT,8,sled,outdoor,53
+203,Elias,JP,11,football,outdoor,46
+204,Omar,CH,8,world peace,other,2
+205,Freya,DE,7,headphones,tech,21
+206,Lina,SE,14,book about space,books,77
+207,Emma,PL,4,headphones,tech,33
+208,Noah,DE,4,ESP32 starter kit,tech,88
+209,Chloe,GB,8,bicycle,outdoor,62
+210,Mila,GB,13,LEGO Technic set,toys,14
+211,Kenji,IT,13,art supplies,creative,26
+212,Kenji,IT,13,comic books,books,48
+213,Zoe,DE,9,board game,toys,83
+214,Lars,GB,13,telescope,science,93
+215,Leon,US,4,LEGO Technic set,toys,41
+216,Lea,FR,10,sled,outdoor,13
+217,Hannah,FR,12,bicycle,outdoor,60
+218,Yuki,ES,6,board game,toys,28
+219,Mateo,US,9,chemistry kit,science,78
+220,Liam,GB,14,puppy,animals,47
+221,Lina,ES,11,ESP32 starter kit,tech,69
+222,Jonas,AT,14,bicycle,outdoor,51
+223,Luca,IT,9,drone,tech,38
+224,Omar,IT,8,video game,tech,2
+225,Elias,US,4,kitten,animals,90
+226,Yuki,DE,14,football,outdoor,16
+227,Sofia,DE,12,LEGO Technic set,toys,41
+228,Aarav,GB,10,Raspberry Pi,tech,60
+229,Leon,FR,10,board game,toys,47
+230,Ben,IT,9,football,outdoor,84
+231,Hannah,NL,11,telescope,science,35
+232,Elias,FR,8,book about space,books,92
+233,Ben,JP,10,LEGO Technic set,toys,17
+234,Leon,NL,4,book about space,books,61
+235,Elias,JP,8,video game,tech,30
+236,Omar,US,13,drone,tech,94
+237,Omar,NL,7,video game,tech,29
+238,Lars,DE,14,headphones,tech,44
+239,Lars,JP,12,art supplies,creative,38
+240,Aarav,DE,4,bicycle,outdoor,84
+241,Kenji,US,6,drone,tech,15
+242,Luca,PL,11,LEGO Technic set,toys,8
+243,Elias,DE,5,puppy,animals,11
+244,Kenji,DE,9,puppy,animals,92
+245,Aarav,US,8,LEGO Technic set,toys,1
+246,Ben,GB,13,Raspberry Pi,tech,65
+247,Lina,AT,12,bicycle,outdoor,2
+248,Finn,FR,8,puppy,animals,43
+249,Liam,ES,4,LEGO Technic set,toys,52
+250,Amira,AT,4,chemistry kit,science,23
+251,Mateo,NL,14,telescope,science,30
+252,Ida,US,9,LEGO Technic set,toys,45
+253,Ole,NO,4,skateboard,outdoor,56
+254,Zoe,IN,7,video game,tech,48
+255,Ava,NL,9,Raspberry Pi,tech,81
+256,Mila,IN,14,book about space,books,49
+257,Mila,IN,10,drone,tech,92
+258,Chloe,DE,10,comic books,books,71
+259,Lina,DE,13,puppy,animals,28
+260,Sofia,IN,5,LEGO Technic set,toys,1
+261,Hannah,ES,6,football,outdoor,96
+262,Lea,FR,6,board game,toys,39
+263,Lina,GB,11,football,outdoor,70
+264,Zoe,NL,12,chemistry kit,science,10
+265,Elias,SE,4,sled,outdoor,96
+266,Mateo,IN,9,book about space,books,74
+267,Liam,IT,5,sled,outdoor,1
+268,Leon,DE,8,board game,toys,47
+269,Mateo,NO,4,headphones,tech,84
+270,Luca,DE,7,LEGO Technic set,toys,34
+271,Sofia,NL,14,LEGO Technic set,toys,58
+272,Mila,ES,4,video game,tech,78
+273,Paul,CH,12,skateboard,outdoor,91
+274,Nora,DE,10,board game,toys,49
+275,Emma,NL,7,headphones,tech,85
+276,Ben,PL,12,bicycle,outdoor,83
+277,Kenji,DE,12,art supplies,creative,11
+278,Mateo,DE,10,guitar,music,42
+279,Nora,AT,13,video game,tech,28
+280,Ole,IN,12,telescope,science,2
+281,Lars,JP,7,video game,tech,17
+282,Ben,NL,13,Raspberry Pi,tech,35
+283,Lea,CH,10,football,outdoor,60
+284,Paul,FR,6,drone,tech,26
+285,Aarav,NL,5,chemistry kit,science,68
+286,Lina,GB,4,video game,tech,31
+287,Lars,ES,12,book about space,books,17
+288,Lina,SE,14,guitar,music,97
+289,Emma,IT,5,telescope,science,66
+290,Freya,US,7,kitten,animals,29
+291,Ole,GB,11,comic books,books,20
+292,Aarav,IT,10,board game,toys,39
+293,Freya,ES,12,drone,tech,52
+294,Lars,US,9,Raspberry Pi,tech,50
+295,Yuki,ES,14,Raspberry Pi,tech,25
+296,Zoe,DE,6,kitten,animals,58
+297,Mila,DE,9,sled,outdoor,44
+298,Lea,NO,14,board game,toys,5
+299,Kenji,DE,11,ESP32 starter kit,tech,94
+300,Mateo,NL,7,kitten,animals,39
+301,Mila,IN,5,board game,toys,92
+302,Freya,GB,9,bicycle,outdoor,77
+303,Chloe,ES,8,headphones,tech,24
+304,Mia,DE,12,LEGO Technic set,toys,30
+305,Leon,US,7,football,outdoor,74
+306,Chloe,AT,11,sled,outdoor,48
+307,Emma,IT,11,bicycle,outdoor,80
+308,Omar,IN,13,drone,tech,73
+309,Freya,US,12,headphones,tech,89
+310,Emma,SE,9,LEGO Technic set,toys,4
+311,Lea,DE,12,headphones,tech,28
+312,Noah,NO,8,video game,tech,16
+313,Aarav,DE,6,drone,tech,48
+314,Jonas,US,9,bicycle,outdoor,18
+315,Luca,PL,9,bicycle,outdoor,32
+316,Hannah,PL,13,puppy,animals,17
+317,Chloe,NO,10,sled,outdoor,10
+318,Liam,ES,4,headphones,tech,28
+319,Freya,DE,7,LEGO Technic set,toys,68
+320,Luca,JP,5,LEGO Technic set,toys,69
+321,Noah,SE,10,video game,tech,3
+322,Jonas,IN,12,sled,outdoor,14
+323,Ida,IN,5,LEGO Technic set,toys,57
+324,Yuki,US,12,football,outdoor,89
+325,Emma,NO,5,headphones,tech,1
+326,Lina,AT,12,LEGO Technic set,toys,0
+327,Liam,DE,10,LEGO Technic set,toys,43
+328,Kenji,SE,11,football,outdoor,25
+329,Zoe,DE,7,LEGO Technic set,toys,11
+330,Omar,CH,4,kitten,animals,2
+331,Freya,SE,6,puppy,animals,42
+332,Kenji,FR,14,art supplies,creative,40
+333,Hannah,DE,8,headphones,tech,47
+334,Yuki,ES,6,LEGO Technic set,toys,56
+335,Leon,CH,12,comic books,books,21
+336,Leon,US,6,sled,outdoor,66
+337,Lea,DE,4,video game,tech,46
+338,Chloe,JP,14,puppy,animals,33
+339,Sofia,JP,14,bicycle,outdoor,84
+340,Lea,US,8,art supplies,creative,75
+341,Emma,PL,12,ESP32 starter kit,tech,58
+342,Omar,CH,7,drone,tech,16
+343,Mateo,DE,12,LEGO Technic set,toys,66
+344,Nora,FR,4,telescope,science,11
+345,Ben,DE,9,bicycle,outdoor,41
+346,Zoe,CH,11,board game,toys,59
+347,Mia,CH,9,bicycle,outdoor,8
+348,Lea,IN,4,video game,tech,4
+349,Ole,FR,6,video game,tech,100
+350,Lars,IT,10,kitten,animals,91
+351,Mateo,JP,4,football,outdoor,50
+352,Nora,DE,10,puppy,animals,28
+353,Sofia,PL,10,chemistry kit,science,71
+354,Freya,NL,9,chemistry kit,science,38
+355,Luca,IT,12,art supplies,creative,41
+356,Leon,US,4,bicycle,outdoor,76
+357,Lars,IT,10,bicycle,outdoor,7
+358,Chloe,DE,9,video game,tech,65
+359,Leon,SE,9,sled,outdoor,11
+360,Lea,IT,6,LEGO Technic set,toys,63
+361,Yuki,PL,9,headphones,tech,72
+362,Liam,US,11,guitar,music,44
+363,Omar,US,8,drone,tech,67
+364,Lea,NL,13,LEGO Technic set,toys,47
+365,Nora,DE,10,LEGO Technic set,toys,91
+366,Lina,AT,7,video game,tech,85
+367,Jonas,NO,8,guitar,music,65
+368,Luca,NO,9,football,outdoor,8
+369,Ida,AT,14,telescope,science,57
+370,Leon,JP,10,bicycle,outdoor,57
+371,Jonas,IN,10,board game,toys,79
+372,Luca,JP,6,skateboard,outdoor,29
+373,Leon,ES,9,LEGO Technic set,toys,23
+374,Omar,NL,4,LEGO Technic set,toys,85
+375,Amira,ES,8,art supplies,creative,12
+376,Omar,PL,11,headphones,tech,41
+377,Kenji,SE,10,bicycle,outdoor,67
+378,Noah,DE,6,bicycle,outdoor,83
+379,Kenji,DE,14,board game,toys,44
+380,Emma,NO,4,drone,tech,37
+381,Sofia,PL,14,LEGO Technic set,toys,73
+382,Yuki,DE,9,puppy,animals,86
+383,Mateo,US,4,puppy,animals,48
+384,Elias,AT,7,bicycle,outdoor,62
+385,Hannah,IT,14,chemistry kit,science,90
+386,Hannah,GB,8,skateboard,outdoor,54
+387,Jonas,JP,8,video game,tech,17
+388,Paul,GB,7,Raspberry Pi,tech,72
+389,Liam,PL,9,video game,tech,81
+390,Ava,DE,8,video game,tech,20
+391,Ole,IT,10,skateboard,outdoor,37
+392,Lina,FR,14,puppy,animals,79
+393,Paul,DE,8,drone,tech,16
+394,Omar,DE,10,video game,tech,90
+395,Hannah,ES,12,telescope,science,68
+396,Mia,CH,14,board game,toys,23
+397,Jonas,DE,7,LEGO Technic set,toys,90
+398,Amira,NL,4,headphones,tech,52
+399,Chloe,IT,12,bicycle,outdoor,54
+400,Liam,DE,4,LEGO Technic set,toys,12
+401,Mateo,DE,11,drone,tech,2
+402,Omar,JP,10,sled,outdoor,1
+403,Mila,IT,11,bicycle,outdoor,75
+404,Finn,DE,9,puppy,animals,60
+405,Omar,DE,6,puppy,animals,50
+406,Yuki,DE,5,skateboard,outdoor,57
+407,Ole,DE,14,headphones,tech,80
+408,Nora,DE,9,board game,toys,24
+409,Emma,US,14,video game,tech,27
+410,Nora,DE,14,drone,tech,25
+411,Ole,IN,14,football,outdoor,18
+412,Jonas,GB,7,drone,tech,77
+413,Zoe,SE,6,art supplies,creative,46
+414,Freya,ES,11,LEGO Technic set,toys,25
+415,Sofia,AT,10,video game,tech,91
+416,Amira,FR,12,kitten,animals,19
+417,Liam,DE,12,LEGO Technic set,toys,16
+418,Ben,DE,4,headphones,tech,73
+419,Lea,ES,12,video game,tech,4
+420,Sofia,DE,11,kitten,animals,2
+421,Ida,DE,14,art supplies,creative,4
+422,Ben,DE,14,skateboard,outdoor,87
+423,Jonas,FR,8,guitar,music,43
+424,Emma,DE,9,headphones,tech,35
+425,Lea,FR,9,Raspberry Pi,tech,19
+426,Nora,DE,13,book about space,books,5
+427,Lars,AT,13,video game,tech,30
+428,Sofia,DE,12,kitten,animals,93
+429,Freya,IN,8,headphones,tech,19
+430,Chloe,IN,11,Raspberry Pi,tech,9
+431,Leon,CH,14,comic books,books,97
+432,Lars,GB,11,football,outdoor,33
+433,Chloe,DE,9,puppy,animals,16
+434,Paul,CH,11,skateboard,outdoor,11
+435,Finn,PL,8,ESP32 starter kit,tech,9
+436,Mila,PL,8,art supplies,creative,11
+437,Hannah,US,14,drone,tech,19
+438,Yuki,SE,14,Raspberry Pi,tech,35
+439,Kenji,DE,6,Raspberry Pi,tech,95
+440,Mila,ES,12,bicycle,outdoor,6
+441,Mia,DE,10,video game,tech,69
+442,Mila,AT,14,board game,toys,17
+443,Yuki,IN,8,kitten,animals,49
+444,Aarav,AT,12,LEGO Technic set,toys,4
+445,Ole,IN,8,ESP32 starter kit,tech,48
+446,Amira,ES,11,sled,outdoor,75
+447,Lina,GB,4,board game,toys,13
+448,Zoe,PL,11,ESP32 starter kit,tech,67
+449,Paul,NL,13,book about space,books,78
+450,Mateo,CH,12,kitten,animals,74
+451,Paul,AT,6,video game,tech,90
+452,Lars,PL,12,bicycle,outdoor,2
+453,Amira,NL,13,art supplies,creative,7
+454,Chloe,GB,7,puppy,animals,76
+455,Elias,DE,7,book about space,books,9
+456,Elias,CH,11,skateboard,outdoor,82
+457,Mateo,DE,9,video game,tech,99
+458,Paul,DE,11,board game,toys,65
+459,Ida,IN,13,sled,outdoor,99
+460,Aarav,GB,9,video game,tech,41
+461,Paul,PL,6,headphones,tech,55
+462,Luca,FR,7,guitar,music,86
+463,Freya,JP,12,board game,toys,71
+464,Emma,DE,5,board game,toys,28
+465,Yuki,NL,5,puppy,animals,74
+466,Lina,AT,8,sled,outdoor,92
+467,Nora,NO,7,puppy,animals,80
+468,Lars,DE,12,board game,toys,35
+469,Mia,US,8,art supplies,creative,26
+470,Ben,JP,7,bicycle,outdoor,56
+471,Ida,IT,7,comic books,books,39
+472,Lea,IN,8,guitar,music,11
+473,Noah,FR,13,Raspberry Pi,tech,21
+474,Freya,NL,5,skateboard,outdoor,0
+475,Finn,IT,13,telescope,science,31
+476,Sofia,GB,8,video game,tech,37
+477,Zoe,DE,5,board game,toys,25
+478,Sofia,IN,12,LEGO Technic set,toys,42
+479,Noah,ES,8,board game,toys,14
+480,Noah,IN,7,guitar,music,25
+481,Ida,DE,12,football,outdoor,89
+482,Luca,CH,10,LEGO Technic set,toys,39
+483,Paul,PL,4,telescope,science,46
+484,Chloe,DE,5,video game,tech,14
+485,Sofia,CH,14,Raspberry Pi,tech,70
+486,Ben,GB,11,LEGO Technic set,toys,89
+487,Emma,IN,14,kitten,animals,42
+488,Aarav,IT,11,football,outdoor,12
+489,Hannah,IN,8,puppy,animals,17
+490,Nora,SE,7,world peace,other,46
+491,Ole,US,11,video game,tech,67
+492,Elias,DE,13,LEGO Technic set,toys,97
+493,Chloe,NL,8,football,outdoor,33
+494,Chloe,JP,4,LEGO Technic set,toys,70
+495,Nora,IT,14,bicycle,outdoor,48
+496,Paul,CH,4,Raspberry Pi,tech,75
+497,Elias,DE,12,bicycle,outdoor,82
+498,Ole,DE,13,Raspberry Pi,tech,36
+499,Chloe,JP,5,skateboard,outdoor,72
+500,Lina,IN,6,skateboard,outdoor,11

@@ -1,0 +1,5 @@
+#!/usr/bin/env sh
+# Wrapper so you can run: ./techvent check 1
+cd "$(dirname "$0")" || exit 1
+if command -v python3 >/dev/null 2>&1; then exec python3 techvent.py "$@"; fi
+exec python techvent.py "$@"
