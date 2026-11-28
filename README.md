@@ -1,6 +1,9 @@
 # 🎄 North Pole Platform
 
-> My [Techvent](https://github.com/Ludoo0/techvent-werkstatt) workshop: 24 doors, 24 technologies, one platform.
+> My [Techvent](https://techvent.ludoo.dev) workshop: 24 doors, 24 technologies, one platform.
+
+> [!TIP]
+> **Just created this repo from the template?** Welcome, elf! 🧝 Open [techvent.ludoo.dev](https://techvent.ludoo.dev), start with [Day 0](https://techvent.ludoo.dev/start/), and solve one door per day. Set your level in [`techvent.toml`](techvent.toml) and check your work with `./techvent check <day>`. You'll rewrite this README into your portfolio page on day 24, so feel free to delete this box.
 
 The IT at the North Pole dates back to 1823. Wishes arrive by carrier pigeon, and the sleigh server lives under the head elf's desk. Over 24 days I modernise it piece by piece, from a shell pipeline to an AI agent.
 
