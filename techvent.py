@@ -82,10 +82,10 @@ def exists(pattern: str, label: str | None = None, exclude_readme: bool = True) 
     return run
 
 
-def contains(pattern: str, regex: str, label: str) -> Check:
+def contains(pattern: str, regex: str, label: str, exclude_readme: bool = True) -> Check:
     def run() -> Result:
         rx = re.compile(regex, re.IGNORECASE | re.MULTILINE)
-        files = [f for f in _files(pattern) if f.name.lower() != "readme.md"]
+        files = [f for f in _files(pattern) if not (exclude_readme and f.name.lower() == "readme.md")]
         if not files:
             return Result(label, "fail", f"no file matches {pattern}")
         for f in files:
@@ -396,16 +396,147 @@ CHECKS: dict[int, Door] = {
         "tree": [contains("firmware/thermometer/monitor.py", r"subscribe", "monitor subscribes to temperatures")],
         "reindeer": [contains("firmware/thermometer/*.py", r"will_set|set_last_will", "thermometer sets a Last Will")],
     }),
-    # Doors 16–24: preliminary checks, refined when the lesson is published.
-    16: Door({"cookie": [exists("observability/**/prometheus*.y*ml", "Prometheus config exists")]}),
-    17: Door({"cookie": [note(17)], "tree": [contains("wishlist-api/**/*.py", r"auth|token|api[_-]?key", "API has authentication")]}),
-    18: Door({"cookie": [exists("infra/k8s/*.y*ml", "Kubernetes manifests exist")]}),
-    19: Door({"cookie": [exists("ai/classifier/*.py", "classifier exists")]}),
-    20: Door({"cookie": [exists("ai/rag/*.py", "RAG pipeline exists")]}),
-    21: Door({"cookie": [exists("ai/agent/*.py", "agent exists")]}),
-    22: Door({"cookie": [exists("algorithms/*.py", "route planner exists")]}),
-    23: Door({"cookie": [exists("postmortems/*.md", "a postmortem exists")]}),
-    24: Door({"cookie": [contains("docs/architecture.md", r"```mermaid", "architecture diagram (Mermaid) exists")]}),
+    16: Door(draft=False, checks={
+        "cookie": [
+            contains("wishlist-api/app/*.py", r"prometheus_client", "API uses prometheus_client"),
+            contains("wishlist-api/app/*.py", r'"/metrics"', "API exposes /metrics"),
+            contains("observability/prometheus.yml", r"api:8000", "Prometheus scrapes api:8000"),
+            contains("compose.y*ml", r"prom/prometheus", "compose runs Prometheus"),
+            contains("compose.y*ml", r"grafana/grafana", "compose runs Grafana"),
+            contains("notes/day-16.md", r"\brate\(", "notes contain PromQL queries"),
+        ],
+        "tree": [
+            exists("observability/grafana/provisioning/datasources/*.y*ml", "Grafana datasource is provisioned"),
+            exists("observability/grafana/dashboards/*.json", "dashboard is stored as JSON"),
+            contains("wishlist-api/app/*.py", r"Histogram\(", "request latency is a histogram"),
+        ],
+        "reindeer": [
+            contains("observability/mqtt_exporter.py", r"workshop_temperature_celsius", "MQTT exporter exposes temperatures"),
+            contains("observability/alerts.y*ml", r"^\s*-?\s*alert:", "alert rules exist"),
+            contains("observability/prometheus.yml", r"rule_files", "Prometheus loads the alert rules"),
+        ],
+    }),
+    17: Door(draft=False, checks={
+        "cookie": [
+            contains("wishlist-api/app/*.py", r"X-API-Key", "write endpoints check the X-API-Key header"),
+            contains("wishlist-api/app/*.py", r"compare_digest", "key comparison is timing-safe"),
+            contains(".env.example", r"WISHLIST_API_KEY", ".env.example documents WISHLIST_API_KEY"),
+            contains("notes/day-17.md", r"A01[\s\S]*A10", "notes assess the OWASP Top 10 (A01–A10)"),
+        ],
+        "tree": [
+            contains("wishlist-api/tests/*.py", r"\b401\b", "tests check for 401 responses"),
+            command([sys.executable, "-m", "pytest", "-q", "-o", "pythonpath=wishlist-api", "wishlist-api"],
+                    "tests pass", needs="module:pytest", when="wishlist-api/tests"),
+        ],
+        "reindeer": [
+            contains("wishlist-api/app/*.py", r"\bjwt\b", "API issues and verifies JWTs"),
+            contains("wishlist-api/app/*.py", r"argon2|PasswordHash", "passwords are hashed with argon2"),
+        ],
+    }),
+    18: Door(draft=False, checks={
+        "cookie": [
+            contains("infra/k8s/**/*.y*ml", r"kind:\s*Namespace[\s\S]*name:\s*northpole", "namespace northpole is defined"),
+            contains("infra/k8s/**/*.y*ml", r"kind:\s*Deployment", "a Deployment is defined"),
+            contains("infra/k8s/**/*.y*ml", r"kind:\s*Service\b", "a Service is defined"),
+            contains("infra/k8s/**/*.y*ml", r"livenessProbe", "liveness probe is configured"),
+            contains("infra/k8s/**/*.y*ml", r"readinessProbe", "readiness probe is configured"),
+            contains("notes/day-18.md", r"\bPod\b[\s\S]*\bService\b|\bService\b[\s\S]*\bPod\b", "notes explain pods and services"),
+        ],
+        "tree": [
+            contains("infra/k8s/**/*.y*ml", r"limits:", "resource limits are set"),
+            contains("infra/k8s/**/*.y*ml", r"kind:\s*ConfigMap", "configuration comes from a ConfigMap"),
+            exists("infra/k8s/**/secret.example.y*ml", "only an example Secret is committed"),
+        ],
+        "reindeer": [
+            exists("infra/k8s/**/kustomization.y*ml", "Kustomize is used"),
+            contains("infra/k8s/**/*.y*ml", r"runAsNonRoot:\s*true", "pods run as non-root"),
+        ],
+    }),
+    19: Door(draft=False, checks={
+        "cookie": [
+            contains("ai/llm.py", r"LLM_PROVIDER", "ai/llm.py switches providers via LLM_PROVIDER"),
+            contains("ai/classifier/*.py", r"BaseModel|response_format|complete_json",
+                     "classifier uses structured output"),
+            note(19),
+        ],
+        "tree": [contains("notes/day-19.md", r"\d+\s*%", "notes contain the measured accuracy")],
+        "reindeer": [contains("ai/classifier/eval.py", r"usage", "eval harness counts tokens (usage)")],
+    }),
+    20: Door(draft=False, checks={
+        "cookie": [
+            exists("ai/rag/ingest.py", "ai/rag/ingest.py exists"),
+            exists("ai/rag/ask.py", "ai/rag/ask.py exists"),
+            contains("ai/rag/*.py", r"cosine|similarity", "search uses cosine similarity"),
+            contains("notes/day-20.md", r"[\w-]+\.md#", "notes cite handbook sources"),
+        ],
+        "tree": [
+            contains("ai/rag/*.py", r"MIN_SCORE", "answers below a minimum similarity are refused"),
+            exists("ai/rag/questions.json", "evaluation questions in ai/rag/questions.json"),
+        ],
+        "reindeer": [contains("ai/rag/*.py", r"bm25|reciprocal|rrf", "hybrid search (BM25 / RRF)")],
+    }),
+    21: Door(draft=False, checks={
+        "cookie": [
+            contains("ai/agent/server.py", r"@mcp\.tool", "MCP server exposes tools"),
+            contains("ai/agent/agent.py", r"tool_calls", "agent handles tool calls"),
+            contains("ai/agent/agent.py", r"MAX_STEPS|max_steps", "agent loop has a step limit"),
+            note(21),
+        ],
+        "tree": [
+            contains("ai/agent/server.py", r"def get_wish\(", "tool get_wish exists"),
+            contains("ai/agent/server.py", r"def delete_wish\(", "tool delete_wish exists"),
+            contains("ai/agent/agent.py", r"WRITE_TOOLS|confirm", "write tools need confirmation"),
+        ],
+        "reindeer": [
+            contains("ai/agent/*.py", r"streamable-http", "server also runs over streamable HTTP"),
+            contains("notes/day-21.md", r"inject", "notes describe the prompt injection attack"),
+        ],
+    }),
+    22: Door(draft=False, checks={
+        "cookie": [
+            exists("data/sleigh-routes.json", "graph data in data/sleigh-routes.json"),
+            contains("algorithms/sleigh_router.py", r"\bheapq\b", "router uses a priority queue (heapq)"),
+            exists("algorithms/test_sleigh_router.py", "router tests exist"),
+            command([sys.executable, "-m", "pytest", "-q", "algorithms"], "router tests pass",
+                    needs="module:pytest", when="algorithms/test_sleigh_router.py"),
+        ],
+        "tree": [
+            contains("algorithms/sleigh_router.py", r"def shortest_path", "shortest_path() reconstructs the route"),
+            contains("notes/day-22.md", r"O\(", "notes contain a Big-O estimate"),
+        ],
+        "reindeer": [
+            contains("algorithms/*.py", r"def astar", "A* search implemented"),
+            contains("algorithms/*.py", r"two_opt|2-?opt", "round trip improved with 2-opt"),
+        ],
+    }),
+    23: Door(draft=False, checks={
+        "cookie": [
+            contains("postmortems/2026-12-23-sleigh-outage.md", r"^##\s+Timeline", "postmortem has a timeline"),
+            contains("postmortems/2026-12-23-sleigh-outage.md", r"^##\s+Root cause", "postmortem names the root cause"),
+        ],
+        "tree": [
+            contains("postmortems/2026-12-23-sleigh-outage.md", r"^##\s+Action items", "postmortem has action items"),
+            contains_secret("postmortems/2026-12-23-sleigh-outage.md",
+                            "44e764c4a7db9a4f8e25b2826d2df39bd21670a30bd9c74ed108fa889a61584d",
+                            "postmortem covers the second root cause"),
+        ],
+        "reindeer": [contains("postmortems/2026-12-23-sleigh-outage.md", r"^##\s+5 Whys", "postmortem contains 5 Whys")],
+    }),
+    24: Door(draft=False, checks={
+        "cookie": [
+            contains("docs/architecture.md", r"```mermaid", "architecture diagram (Mermaid) exists"),
+            exists("docs/images/*", "screenshot in docs/images/"),
+            contains("README.md", r"\(docs/architecture\.md\)", "README links the architecture", exclude_readme=False),
+        ],
+        "tree": [
+            command(["git", "tag", "--list", "v1.0.0"], "release tag v1.0.0 exists", expect=r"v1\.0\.0"),
+            note(24),
+        ],
+        "reindeer": [
+            exists("docs/adr/*.md", "architecture decision records in docs/adr/"),
+            contains(".github/workflows/*.y*ml", r"gitleaks", "CI scans for secrets with gitleaks"),
+        ],
+    }),
 }
 
 
