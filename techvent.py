@@ -96,16 +96,29 @@ def contains(pattern: str, regex: str, label: str, exclude_readme: bool = True) 
     return run
 
 
+def _own_commit_subjects() -> list[str] | None:
+    """Subjects of all commits, excluding bot commits (e.g. the door-check progress updates)."""
+    proc = subprocess.run(["git", "log", "--format=%an%x1f%s"], cwd=ROOT, capture_output=True, text=True,
+                          encoding="utf-8", errors="replace")
+    if proc.returncode != 0:
+        return None
+    subjects = []
+    for line in proc.stdout.splitlines():
+        author, _, subject = line.partition("\x1f")
+        if not author.endswith("[bot]"):
+            subjects.append(subject)
+    return subjects
+
+
 def min_commits(n: int) -> Check:
     def run() -> Result:
         label = f"git history has at least {n} commits"
         if not shutil.which("git"):
             return Result(label, "skip", "git not installed")
-        proc = subprocess.run(["git", "rev-list", "--count", "HEAD"], cwd=ROOT, capture_output=True, text=True)
-        if proc.returncode != 0:
+        subjects = _own_commit_subjects()
+        if subjects is None:
             return Result(label, "fail", "not a git repository yet")
-        count = int(proc.stdout.strip() or 0)
-        return Result(label, "pass" if count >= n else "fail", f"{count} commits")
+        return Result(label, "pass" if len(subjects) >= n else "fail", f"{len(subjects)} commits")
 
     return run
 
@@ -118,11 +131,10 @@ def conventional_commits(n: int) -> Check:
         label = f"at least {n} Conventional Commits"
         if not shutil.which("git"):
             return Result(label, "skip", "git not installed")
-        proc = subprocess.run(["git", "log", "--format=%s"], cwd=ROOT, capture_output=True, text=True,
-                              encoding="utf-8", errors="replace")
-        if proc.returncode != 0:
+        subjects = _own_commit_subjects()
+        if subjects is None:
             return Result(label, "fail", "not a git repository yet")
-        count = sum(bool(CONVENTIONAL.match(line)) for line in proc.stdout.splitlines())
+        count = sum(bool(CONVENTIONAL.match(s)) for s in subjects)
         return Result(label, "pass" if count >= n else "fail", f"{count} found")
 
     return run
@@ -621,7 +633,8 @@ def render_calendar() -> str:
             mark = f"✅ {LEVEL_EMOJI[level]}" if ok else "⬜"
             cells.append(f"**{day}** {mark}<br><sub>{TITLES[day]}</sub>")
         rows.append("| " + " | ".join(cells) + " |")
-    bar = "🟩" * round(done / 24 * 12) + "⬜" * (12 - round(done / 24 * 12))
+    filled = max(1, round(done / 24 * 12)) if done else 0  # show progress from the first door on
+    bar = "🟩" * filled + "⬜" * (12 - filled)
     return "\n".join([
         README_START,
         f"**{done}/24 doors done** {bar}",
