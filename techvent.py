@@ -14,6 +14,8 @@ Requires Python 3.11+ and no third-party packages.
 from __future__ import annotations
 
 import argparse
+import hashlib
+import importlib.util
 import re
 import shutil
 import subprocess
@@ -134,7 +136,12 @@ def command(args: list[str], label: str, expect: str | None = None, needs: str |
         if when and not (ROOT / when).exists():
             return Result(label, "skip", f"{when} not present")
         tool = needs or args[0]
-        if not shutil.which(tool):
+        if tool.startswith("module:"):
+            # A Python package that must be importable by the interpreter running this checker
+            module = tool.removeprefix("module:")
+            if importlib.util.find_spec(module) is None:
+                return Result(label, "skip", f"Python package {module} not installed (activate your venv?)")
+        elif not shutil.which(tool):
             return Result(label, "skip", f"{tool} not installed")
         try:
             proc = subprocess.run(args, cwd=ROOT, capture_output=True, text=True, timeout=60,
@@ -159,6 +166,23 @@ def any_of(label: str, *checks: Check) -> Check:
         if all(r.status == "skip" for r in results):
             return Result(label, "skip", "; ".join(r.detail for r in results))
         return Result(label, "fail", "; ".join(r.detail for r in results if r.detail))
+
+    return run
+
+
+def contains_secret(path: str, sha256_hex: str, label: str) -> Check:
+    """Pass if any word in the file hashes (SHA-256, upper-cased) to the given value.
+
+    Lets us verify puzzle answers without publishing them in this file.
+    """
+
+    def run() -> Result:
+        f = ROOT / path
+        if not f.exists():
+            return Result(label, "fail", f"{path} not found")
+        words = re.findall(r"[A-Za-zÄÖÜäöüß]+", f.read_text(encoding="utf-8", errors="replace"))
+        ok = any(hashlib.sha256(w.upper().encode()).hexdigest() == sha256_hex for w in words)
+        return Result(label, "pass" if ok else "fail", "" if ok else "codeword not found")
 
     return run
 
@@ -226,23 +250,153 @@ CHECKS: dict[int, Door] = {
                     when="scripts/test_sleigh_weather.py"),
         ],
     }),
-    # Doors 5–24: preliminary checks, refined when the lesson is published.
-    5: Door({"cookie": [contains("wishlist-api/**/*.py", r"FastAPI", "wishlist-api uses FastAPI")],
-             "tree": [any_of("dependencies are declared",
-                             exists("wishlist-api/requirements*.txt"), exists("wishlist-api/pyproject.toml"))]}),
-    6: Door({"cookie": [note(6)]}),
-    7: Door({"cookie": [contains("wishlist-api/**/*.py", r"sqlite|sqlalchemy|sqlmodel", "wishlist-api persists to a database")]}),
-    8: Door({"cookie": [exists("wishlist-api/tests/test_*.py", "tests exist")],
-             "tree": [command([sys.executable, "-m", "pytest", "-q", "wishlist-api"], "tests pass",
-                              needs="pytest", when="wishlist-api/tests")]}),
-    9: Door({"cookie": [exists("wishlist-api/Dockerfile", "Dockerfile exists")],
-             "tree": [exists("compose.y*ml", "compose file exists")]}),
-    10: Door({"cookie": [exists(".github/workflows/ci.y*ml", "CI workflow exists")]}),
-    11: Door({"cookie": [note(11)], "tree": [exists("infra/server/*", "server config in infra/server/")]}),
-    12: Door({"cookie": [exists("infra/tofu/*.tf", "OpenTofu configuration exists")]}),
-    13: Door({"cookie": [note(13)]}),
-    14: Door({"cookie": [exists("firmware/lights/*", "light chain firmware exists")]}),
-    15: Door({"cookie": [exists("firmware/thermometer/*", "thermometer firmware exists")]}),
+    5: Door(draft=False, checks={
+        "cookie": [
+            contains("wishlist-api/app/main.py", r"FastAPI\(", "wishlist-api uses FastAPI"),
+            contains("wishlist-api/app/main.py", r'@app\.get\("/health"\)', "GET /health exists"),
+            contains("wishlist-api/app/main.py", r'@app\.get\("/wishes"\)', "GET /wishes exists"),
+            contains("wishlist-api/app/main.py", r'@app\.get\("/stats"\)', "GET /stats exists"),
+            exists("wishlist-api/requirements.txt", "requirements.txt exists"),
+        ],
+        "tree": [
+            contains("wishlist-api/app/main.py", r'@app\.get\("/wishes/\{\w+\}"\)', "GET /wishes/{id} exists"),
+            contains("wishlist-api/app/main.py", r'@app\.post\("/wishes"', "POST /wishes exists"),
+            contains("wishlist-api/app/main.py", r'@app\.delete\("/wishes/\{\w+\}"', "DELETE /wishes/{id} exists"),
+        ],
+        "reindeer": [
+            contains("wishlist-api/app/*.py", r"Query\(", "limit/offset validated with Query(...)"),
+            exists("wishlist-api/openapi.json", "exported OpenAPI schema exists"),
+        ],
+    }),
+    6: Door(draft=False, checks={
+        "cookie": [
+            note(6),
+            contains_secret("notes/day-06.md", "cf39be0f7232ff23ac6aefdce9414b360e4521aefc00d551bc756a25f01cd720",
+                            "codeword from the tampered wish list"),
+        ],
+        "tree": [
+            contains_secret("notes/day-06.md", "ee31c8068c1abd3fa83c3fba3d3098d5899bb7a4693d6bd07e8db402cdcf473b",
+                            "codeword from the vault"),
+            exists("scripts/crack_hash.py", "scripts/crack_hash.py exists"),
+        ],
+        "reindeer": [
+            contains_secret("notes/day-06.md", "5f8a9c4592842ca6e16d56f075c1f2b762deef8754ff8dc4891ff34f6b2d9f8d",
+                            "codeword from the genuine letters"),
+            contains("scripts/hash_password.py", r"scrypt|argon2|bcrypt", "password hashing uses a slow KDF"),
+        ],
+    }),
+    7: Door(draft=False, checks={
+        "cookie": [
+            contains("wishlist-api/app/db.py", r"CREATE TABLE", "db.py defines the schema"),
+            contains("wishlist-api/app/db.py", r"\bJOIN\b", "db.py joins children and wishes"),
+            exists("wishlist-api/app/seed.py", "seed script exists"),
+        ],
+        "tree": [contains("notes/day-07.md", r"GROUP BY", "notes contain own GROUP BY queries")],
+        "reindeer": [
+            any_of("an index is created",
+                   contains("wishlist-api/**/*.py", r"CREATE INDEX", "index in Python"),
+                   contains("wishlist-api/**/*.sql", r"CREATE INDEX", "index in SQL migration")),
+            contains("wishlist-api/**/*.py", r"user_version", "schema version tracked via PRAGMA user_version"),
+        ],
+    }),
+    8: Door(draft=False, checks={
+        "cookie": [exists("wishlist-api/tests/test_*.py", "tests exist")],
+        "tree": [
+            contains("wishlist-api/tests/*.py", r"pytest\.mark\.parametrize", "a parametrised test exists"),
+            command([sys.executable, "-m", "pytest", "-q", "-o", "pythonpath=wishlist-api", "wishlist-api"],
+                    "tests pass", needs="module:pytest", when="wishlist-api/tests"),
+        ],
+        "reindeer": [
+            contains("wishlist-api/tests/*.py", r"\.patch\(", "tests for PATCH /wishes/{id}/status exist"),
+            command([sys.executable, "-m", "pytest", "-q", "-o", "pythonpath=wishlist-api",
+                     "--cov=app", "--cov-fail-under=90", "wishlist-api"],
+                    "coverage is at least 90 %", needs="module:pytest_cov", when="wishlist-api/tests"),
+        ],
+    }),
+    9: Door(draft=False, checks={
+        "cookie": [contains("wishlist-api/Dockerfile", r"^FROM\s+python", "Dockerfile builds on a Python image")],
+        "tree": [
+            exists("wishlist-api/.dockerignore", "wishlist-api/.dockerignore exists"),
+            contains("compose.y*ml", r"^\s+api:", "compose file defines the api service"),
+        ],
+        "reindeer": [
+            contains("wishlist-api/Dockerfile", r"^FROM .+ AS \w+", "multi-stage build"),
+            contains("wishlist-api/Dockerfile", r"^USER\s+\S+", "runs as non-root USER"),
+            contains("wishlist-api/Dockerfile", r"^HEALTHCHECK", "image has a HEALTHCHECK"),
+        ],
+    }),
+    10: Door(draft=False, checks={
+        "cookie": [contains(".github/workflows/ci.y*ml", r"pytest", "CI workflow runs pytest")],
+        "tree": [
+            contains(".github/workflows/ci.y*ml", r"needs:\s*\[?\s*test", "docker job needs the test job"),
+            contains(".github/workflows/ci.y*ml", r"pull_request", "CI runs on pull requests"),
+        ],
+        "reindeer": [
+            contains(".github/workflows/ci.y*ml", r"matrix:", "test matrix"),
+            contains(".github/workflows/ci.y*ml", r"ghcr\.io", "image is pushed to GHCR"),
+        ],
+    }),
+    11: Door(draft=False, checks={
+        "cookie": [note(11), contains("notes/day-11.md", r"\b(chmod|chown)\b", "notes explain file permissions")],
+        "tree": [
+            contains("infra/server/wishlist-api.service", r"^User=wishlist", "service runs as user wishlist"),
+            contains("infra/server/wishlist-api.service", r"^ExecStart=", "service has an ExecStart"),
+        ],
+        "reindeer": [
+            contains("infra/server/wishlist-api.service", r"^ProtectSystem=", "service uses systemd sandboxing"),
+            contains("infra/server/sshd-hardening.conf", r"^\s*PasswordAuthentication\s+no", "SSH password login disabled"),
+        ],
+    }),
+    12: Door(draft=False, checks={
+        "cookie": [
+            contains("infra/tofu/*.tf", r"kreuzwerker/docker", "OpenTofu config uses the Docker provider"),
+            contains("infra/tofu/*.tf", r'resource\s+"docker_container"', "API container is defined as code"),
+            contains(".gitignore", r"tfstate", "state files are git-ignored"),
+        ],
+        "tree": [
+            contains("infra/tofu/*.tf", r"validation\s*\{", "variables are validated"),
+            contains("notes/day-12.md", r"\bstate\b", "notes explain the state"),
+            command(["tofu", "fmt", "-check", "-recursive", "infra/tofu"], "tofu fmt is clean", when="infra/tofu"),
+        ],
+        "reindeer": [
+            exists("infra/tofu/modules/*/*.tf", "reusable module in infra/tofu/modules/"),
+            contains(".github/workflows/*.y*ml", r"tofu\s+validate", "CI runs tofu validate"),
+        ],
+    }),
+    13: Door(draft=False, checks={
+        "cookie": [
+            note(13),
+            contains("notes/day-13.md", r"\b10\.24\.\d{1,3}\.\d{1,3}/\d{1,2}\b", "notes contain a subnet plan in CIDR"),
+            contains("compose.y*ml", r"internal:\s*true", "compose defines an internal network"),
+        ],
+        "tree": [
+            any_of("notes contain a communication matrix or Mermaid diagram",
+                   contains("notes/day-13.md", r"```mermaid", "mermaid diagram"),
+                   contains("notes/day-13.md", r"\|.*port.*\|", "matrix table")),
+        ],
+        "reindeer": [contains("infra/firewall/*", r"policy\s+drop", "nftables ruleset with default deny")],
+    }),
+    14: Door(draft=False, checks={
+        "cookie": [
+            any_of("light chain firmware exists",
+                   exists("firmware/lights/main.py"), exists("firmware/lights/lights.py")),
+            contains("firmware/lights/*.py", r"PWM|PWMLED|duty", "firmware dims LEDs with PWM"),
+            contains("firmware/lights/*.py", r"ticks_diff|bounce_time|debounce", "button input is debounced"),
+            note(14),
+        ],
+        "reindeer": [contains("firmware/lights/*.py", r"asyncio", "animation runs non-blocking with asyncio")],
+    }),
+    15: Door(draft=False, checks={
+        "cookie": [
+            contains("firmware/thermometer/*.py", r"northpole/workshop/", "thermometer publishes to the workshop topic"),
+            exists("infra/mosquitto/mosquitto.conf", "Mosquitto config exists"),
+            contains("compose.y*ml", r"eclipse-mosquitto", "compose runs the MQTT broker"),
+            contains("notes/day-15.md", r'"celsius"', "notes contain a received message"),
+        ],
+        "tree": [contains("firmware/thermometer/monitor.py", r"subscribe", "monitor subscribes to temperatures")],
+        "reindeer": [contains("firmware/thermometer/*.py", r"will_set|set_last_will", "thermometer sets a Last Will")],
+    }),
+    # Doors 16–24: preliminary checks, refined when the lesson is published.
     16: Door({"cookie": [exists("observability/**/prometheus*.y*ml", "Prometheus config exists")]}),
     17: Door({"cookie": [note(17)], "tree": [contains("wishlist-api/**/*.py", r"auth|token|api[_-]?key", "API has authentication")]}),
     18: Door({"cookie": [exists("infra/k8s/*.y*ml", "Kubernetes manifests exist")]}),
