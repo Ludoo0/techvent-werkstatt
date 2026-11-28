@@ -108,6 +108,24 @@ def min_commits(n: int) -> Check:
     return run
 
 
+CONVENTIONAL = re.compile(r"^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([\w./-]+\))?!?: .+")
+
+
+def conventional_commits(n: int) -> Check:
+    def run() -> Result:
+        label = f"at least {n} Conventional Commits"
+        if not shutil.which("git"):
+            return Result(label, "skip", "git not installed")
+        proc = subprocess.run(["git", "log", "--format=%s"], cwd=ROOT, capture_output=True, text=True,
+                              encoding="utf-8", errors="replace")
+        if proc.returncode != 0:
+            return Result(label, "fail", "not a git repository yet")
+        count = sum(bool(CONVENTIONAL.match(line)) for line in proc.stdout.splitlines())
+        return Result(label, "pass" if count >= n else "fail", f"{count} found")
+
+    return run
+
+
 def command(args: list[str], label: str, expect: str | None = None, needs: str | None = None,
             when: str | None = None) -> Check:
     """Run a command. Skipped if the required tool is missing or the `when` file does not exist."""
@@ -181,11 +199,34 @@ CHECKS: dict[int, Door] = {
                     when="scripts/wishlist-report.sh"),
         ],
     }),
-    # Doors 2–24: preliminary checks, refined when the lesson is published.
-    2: Door({"cookie": [note(2), min_commits(3)]}),
-    3: Door({"cookie": [note(3), contains("notes/day-03.md", r"\b(dig|nslookup|traceroute|tracert)\b",
-                                          "notes contain DNS / route analysis")]}),
-    4: Door({"cookie": [note(4), contains("notes/day-04.md", r"HTTP/\d|\b[2-5]\d\d\b", "notes contain HTTP responses")]}),
+    2: Door(draft=False, checks={
+        "cookie": [note(2), min_commits(3)],
+        "tree": [conventional_commits(3)],
+        "reindeer": [exists(".githooks/*", "versioned Git hook in .githooks/", exclude_readme=True)],
+    }),
+    3: Door(draft=False, checks={
+        "cookie": [
+            note(3),
+            contains("notes/day-03.md", r"\b(dig|nslookup|Resolve-DnsName)\b", "notes contain a DNS lookup"),
+            contains("notes/day-03.md", r"\b(traceroute|tracert|tracepath|mtr)\b", "notes contain a route trace"),
+        ],
+        "tree": [
+            contains("notes/day-03.md", r"\bMX\b", "notes cover DNS record types (MX)"),
+            contains("notes/day-03.md", r"\bTTL\b", "notes explain the TTL"),
+        ],
+        "reindeer": [contains("notes/day-03.md", r"SYN[\s\S]*ACK", "notes explain the TCP handshake (SYN/ACK)")],
+    }),
+    4: Door(draft=False, checks={
+        "cookie": [note(4), contains("notes/day-04.md", r"HTTP/[\d.]+ \d{3}", "notes contain a real HTTP status line")],
+        "tree": [contains("scripts/sleigh_weather.py", r"open-meteo", "scripts/sleigh_weather.py queries Open-Meteo")],
+        "reindeer": [
+            exists("scripts/test_sleigh_weather.py", "tests for the weather client exist"),
+            command([sys.executable, "-m", "unittest", "discover", "-s", "scripts", "-p", "test_*.py"],
+                    "weather client tests pass",
+                    when="scripts/test_sleigh_weather.py"),
+        ],
+    }),
+    # Doors 5–24: preliminary checks, refined when the lesson is published.
     5: Door({"cookie": [contains("wishlist-api/**/*.py", r"FastAPI", "wishlist-api uses FastAPI")],
              "tree": [any_of("dependencies are declared",
                              exists("wishlist-api/requirements*.txt"), exists("wishlist-api/pyproject.toml"))]}),
