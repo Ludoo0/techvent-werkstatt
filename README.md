@@ -46,6 +46,7 @@ The IT at the North Pole dates back to 1823. Wishes arrive by carrier pigeon, an
 
 Set your level and preferred tech paths in [`techvent.toml`](techvent.toml).
 On every push, the **door-check** workflow verifies your doors and updates the progress calendar above. Run `git pull` afterwards to get the updated README.
+If you protect `main` with a ruleset, the bot needs a way through: see the comment in [`.github/workflows/door-check.yml`](.github/workflows/door-check.yml).
 
 ## License
 

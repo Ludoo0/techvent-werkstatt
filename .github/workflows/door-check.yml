@@ -21,6 +21,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          # Optional: once main is protected by a ruleset (door 2), add a deploy key with
+          # write access as the secret DEPLOY_KEY and put "Deploy keys" on the bypass list.
+          # Without the secret, the default GITHUB_TOKEN is used.
+          ssh-key: ${{ secrets.DEPLOY_KEY }}
 
       - uses: actions/setup-python@v5
         with:
@@ -41,4 +45,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add README.md
           git commit -m "chore: update advent progress [skip ci]"
-          git push
+          if ! git push; then
+            msg="Could not push the updated progress to main, probably because a ruleset protects it. Your doors were still checked (see above). To let the bot through, add a deploy key with write access as the secret DEPLOY_KEY and put \"Deploy keys\" on the ruleset's bypass list."
+            echo "::warning title=Progress calendar not updated::$msg"
+            printf '\n> [!WARNING]\n> %s\n' "$msg" >> "$GITHUB_STEP_SUMMARY"
+          fi
